@@ -4,12 +4,12 @@ load_dotenv()
 import os
 os.environ['GOOGLE_API_KEY'] = os.getenv('GOOGLE_API_KEY')
 
-# import vertexai
-# gcp_access_token=os.getenv('gcp_access_token')
-# from google.oauth2 import credentials
-# cred=credentials.Credentials(token=gcp_access_token)
-# print(cred)
-# vertexai.init(project='applied-shade-440515-d2',credentials=cred)
+import vertexai
+gcp_access_token=os.getenv('gcp_access_token')
+from google.oauth2 import credentials
+cred=credentials.Credentials(token=gcp_access_token)
+print(cred)
+vertexai.init(project='applied-shade-440515-d2',credentials=cred)
 
 from google.genai import types
 from google import genai
@@ -27,11 +27,6 @@ def get_stock_price(parameters: dict) -> dict:
         return {"price": str(hist['Close'].iloc[-1])}
     else:
         return {"error": "No data available"}
-
-# Function to get temperature
-def get_temperature(parameters:dict) -> str:
-    city=parameters['city']
-    return "It's always Sunny in " + city
 
 # Function declaration 
 stocks_function_declaration = {
